@@ -417,8 +417,10 @@
     :root{ --max: 1440px; }
     .wrap{ padding: 0 32px; }
     .nav-inner{ padding: 8px 32px; }
-    .hero .wrap{ display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding-top: 44px; padding-bottom: 28px; }
-    @media (min-width: 1000px){ .hero .wrap{ grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); } }
+    .hero .wrap{ padding-top: 44px; padding-bottom: 44px; }
+    .hero::after{ content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: url("runchart.png") no-repeat right 32px center / min(760px, 46%) auto; opacity: .9; }
+    @media (max-width: 999px){ .hero::after{ background-size: 95% auto; background-position: center bottom; opacity: .35; } }
     .hero-id{ display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
     .hero-id .avatar{ margin: 0; flex: 0 0 auto; }
     .hero-id h1{ margin-bottom: 6px; }
@@ -430,6 +432,11 @@
     @media (min-width: 1000px){ .about-cols{ columns: 2; } }
     .about-cols p{ break-inside: avoid; }
     .lead{ max-width: 62ch; }
+    .grid-4{ display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 700px){ .grid-4{ grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1100px){ .grid-4{ grid-template-columns: repeat(4, 1fr); } }
+    .tools-row{ margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .tools-row > strong{ color: var(--accent); }
   </style>
 </head>
 
@@ -488,10 +495,6 @@
         <span><span class="flag flag-us" aria-hidden="true"></span>US B1/B2 Visa Available</span>
       </p>
       </div>
-      <figure class="hero-visual">
-        <img src="runchart.png" alt="Run chart showing weekly NPS shifting upward after process improvements" width="1600" height="1152" />
-        <figcaption><strong>Run Chart:</strong> Tracks a metric over time to confirm that an improvement is a sustained shift, not noise.</figcaption>
-      </figure>
     </div>
   </header>
 
@@ -533,30 +536,55 @@
 
       <div class="card" id="skills">
         <h2>Core Expertise</h2>
-        <div class="grid-3" style="margin-top:0;">
+        <div class="grid-4">
           <div class="skills-col">
             <strong>Operations Management</strong>
             <ul>
-              <li>P&amp;L, margin &amp; annual budget ownership</li>
+              <li>P&amp;L, gross margin &amp; annual budget ownership</li>
               <li>Led around 25 direct and 300+ indirect reports across countries</li>
-              <li>KPI, Quartile Management &amp; Coaching Frameworks</li>
+              <li>KPI/SLA performance management and scorecards</li>
+              <li>Contract, SOW &amp; billing alignment</li>
+              <li>Vendor, purchasing &amp; service contract reviews</li>
             </ul>
           </div>
           <div class="skills-col">
-            <strong>Customer Success</strong>
+            <strong>Customer Success &amp; Account Growth</strong>
             <ul>
-              <li>Account Strategy &amp; Retention (35% YoY growth)</li>
-              <li>NPS &amp; CSAT Growth Plans</li>
-              <li>Stakeholder Alignment (C-Level)</li>
+              <li>Customer lifecycle ownership, retention &amp; renewals</li>
+              <li>Account strategy and growth (35% YoY)</li>
+              <li>Upsell/cross-sell support and business cases</li>
+              <li>Executive Business Reviews (QBRs) &amp; client presentations</li>
+              <li>NPS &amp; CSAT growth plans</li>
             </ul>
           </div>
           <div class="skills-col">
-            <strong>Project Management</strong>
+            <strong>Project &amp; Program Management</strong>
             <ul>
-              <li>End-to-End Lifecycle (PMO) for global programs</li>
-              <li>Agile/Scrum &amp; Risk Mitigation</li>
-              <li>Change Management (ADKAR)</li>
+              <li>End-to-end lifecycle (PMO) for global programs</li>
+              <li>Roadmaps, milestones, risk &amp; dependency tracking</li>
+              <li>Agile/Scrum &amp; hybrid project management</li>
+              <li>Stakeholder &amp; sponsor reporting, dashboards</li>
+              <li>Change management (ADKAR)</li>
             </ul>
+          </div>
+          <div class="skills-col">
+            <strong>Leadership &amp; Enablement</strong>
+            <ul>
+              <li>Coaching &amp; team development</li>
+              <li>Virtual team leadership across countries</li>
+              <li>Training on new products, methodologies &amp; ways of working</li>
+              <li>Process improvement &amp; Six Sigma (DMAIC)</li>
+              <li>Executive communication (C-level)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tools-row">
+          <strong>Tools &amp; Languages</strong>
+          <div class="badges">
+            <span class="badge">Salesforce</span><span class="badge">Go High Level</span><span class="badge">Smartsheet</span>
+            <span class="badge">Power BI</span><span class="badge">Tableau</span><span class="badge">Talkdesk</span>
+            <span class="badge">RingCentral</span><span class="badge">Google Workspace</span><span class="badge">Office 365</span>
+            <span class="badge">AI: Claude, ChatGPT, Gemini, Copilot</span><span class="badge">Spanish &amp; English (C1)</span>
           </div>
         </div>
       </div>
