@@ -12,180 +12,248 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Oscar Alejandro Monzón — Portafolio</title>
-  <meta name="description" content="Estrategia de Operaciones | Estrategia de Customer Success | Gestión de Proyectos" />
+  <title>Oscar Alejandro Monzón — Operaciones, Customer Success y Gestión de Proyectos</title>
+  <meta name="description" content="Estrategia de Operaciones | Estrategia de Customer Success | Gestión de Proyectos. Marcos operativos escalables, Six Sigma y gobernanza PMO para el éxito del cliente y una entrega predecible." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Language alternates -->
+  <link rel="alternate" hreflang="en" href="index.html" />
+  <link rel="alternate" hreflang="es" href="es.html" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Oscar Alejandro Monzón — Portafolio" />
+  <meta property="og:description" content="Estrategia de Operaciones | Estrategia de Customer Success | Gestión de Proyectos" />
+  <meta property="og:image" content="monzon_logo_256.png" />
+
+  <link rel="icon" type="image/png" sizes="64x64" href="monzon_logo_64.png" />
+  <link rel="apple-touch-icon" href="monzon_logo_64.png" />
+
+  <!-- Structured data (helps Google / LinkedIn previews) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Oscar Alejandro Monzón",
+    "jobTitle": "Líder de Operaciones, Customer Success y Gestión de Proyectos",
+    "address": { "@type": "PostalAddress", "addressCountry": "GT" },
+    "sameAs": ["https://www.linkedin.com/in/oscar-monzon-pineda/"]
+  }
+  </script>
+
+  <script>
+    try { localStorage.setItem("siteLang", "es"); } catch (e) {}
+  </script>
 
   <style>
     :root{
-      --max: 1300px;
+      --max: 1200px;
       --bg: #0b0f1a;
       --card: #111827;
       --text: #e5e7eb;
       --muted: #a1a1aa;
       --border: rgba(255,255,255,.10);
       --accent: #38bdf8;
-
-      /* para el color dinámico del menú */
       --navActive: rgba(56,189,248,.18);
       --navActiveBorder: rgba(56,189,248,.55);
+      --nav-h: 76px;
     }
     *{ box-sizing: border-box; }
     html{ scroll-behavior: smooth; }
     body{
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      line-height: 1.55;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
       background: var(--bg);
       color: var(--text);
+      -webkit-font-smoothing: antialiased;
     }
+    img{ max-width: 100%; height: auto; }
     a{ color: var(--accent); }
     a:hover{ text-decoration: underline; }
     .muted{ color: var(--muted); }
 
-    /* NAV */
+    :focus-visible{
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link{
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 100;
+      background: var(--accent);
+      color: #04121c;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus{ top: 10px; }
+
+    /* ========== NAV ========== */
     .nav{
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11,15,26,.78);
+      background: rgba(11,15,26,.82);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
     .nav-inner{
       max-width: var(--max);
       margin: 0 auto;
-      padding: 10px 18px;
+      padding: 8px 18px;
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
     }
-    .nav a{
+    .nav-links{
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+      padding: 4px 2px;
+    }
+    .nav-links::-webkit-scrollbar{ display: none; }
+
+    .nav-links a,
+    .nav-extra{
+      flex: 0 0 auto;
       color: var(--text);
       text-decoration: none;
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,.10);
       background: rgba(255,255,255,.03);
       font-size: 14px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: border-color .2s, background .2s;
     }
-    .nav a:hover{
+    .nav-links a:hover,
+    .nav-extra:hover{
       border-color: rgba(56,189,248,.45);
       text-decoration: none;
     }
-    .nav a.active{
+    .nav-links a.active{
       background: var(--navActive);
       border-color: var(--navActiveBorder);
-      box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset;
     }
 
-    section{ scroll-margin-top: 88px; }
+    /* Logo */
+    .logo-link{
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      margin-right: 10px;
+      isolation: isolate;
+    }
+    .logo-link::before{
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 40% 40%, rgba(56,189,248,.20) 0%, rgba(56,189,248,0) 60%);
+      filter: blur(10px);
+      opacity: .7;
+      z-index: -1;
+      animation: haloPulse 7s ease-in-out infinite;
+    }
+    .site-logo{
+      display: block;
+      height: 56px;
+      width: auto;
+      backface-visibility: hidden;
+      filter: drop-shadow(0 0 14px rgba(56,189,248,.20));
+      animation: logo3DSpinPause 10s ease-in-out infinite;
+      transition: transform .35s ease, filter .35s ease;
+    }
+    .logo-link:hover .site-logo{
+      animation: none;
+      transform: perspective(800px) rotateY(-12deg) scale(1.03);
+      filter: drop-shadow(0 0 18px rgba(56,189,248,.45));
+    }
 
-    header{
+    /* Language switch */
+    .lang-switch{
+      flex: 0 0 auto;
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .lang-pill{
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .lang-pill:hover{ color: var(--text); border-color: rgba(56,189,248,.35); text-decoration: none; }
+    .lang-pill.is-active{ color: var(--text); background: var(--navActive); border-color: var(--navActiveBorder); }
+
+    section{ scroll-margin-top: calc(var(--nav-h) + 12px); }
+
+    /* ========== LAYOUT ========== */
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    main.wrap{ padding-top: 8px; padding-bottom: 56px; }
+
+    /* ========== HERO ========== */
+    .hero{
       position: relative;
       overflow: hidden;
+      scroll-margin-top: 0;
     }
-
-    header::after{
-      content:"";
-      position:absolute;
-      inset:-40px -80px;
-      pointer-events:none;
-
+    .hero::after{
+      content: "";
+      position: absolute;
+      inset: -40px -80px;
+      pointer-events: none;
       background-image:
         radial-gradient(900px 380px at 18% 10%, rgba(56,189,248,.22), transparent 60%),
         url("runchart.png");
-
       background-repeat: no-repeat, no-repeat;
       background-position: center 40px, center 70px;
-      background-size: cover, min(1100px, 85vw);
-
-      opacity: .18; /* un poquito más visible */
-      filter: blur(0.6px) saturate(1.4) hue-rotate(190deg) brightness(1.05);
+      background-size: cover, min(1300px, 95vw);
+      opacity: .25;
+      filter: blur(.6px) saturate(1.4) hue-rotate(190deg) brightness(1.05);
       mix-blend-mode: screen;
     }
-
-    main{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 50px 18px 56px;
+    .hero .wrap{
+      position: relative;
+      z-index: 1;
+      padding-top: 48px;
+      padding-bottom: 40px;
     }
     h1{
-      font-size: 36px;
+      font-size: clamp(28px, 5vw, 40px);
       margin: 0 0 10px;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
     .tagline{
-      font-size: 18px;
+      font-size: clamp(16px, 2.4vw, 18px);
       margin: 0 0 14px;
-      opacity: .95;
     }
+    .lead{ max-width: 70ch; margin: 0; }
 
-    .links{
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .pill{
-      display: inline-block;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.03);
-      text-decoration: none;
-      color: var(--text);
-    }
-    .pill:hover{
-      border-color: rgba(56,189,248,.45);
-      text-decoration: none;
-    }
-
-    .card{
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin: 14px 0;
-      box-shadow: 0 10px 30px rgba(0,0,0,.20);
-    }
-    h2{
-      margin: 26px 0 10px;
-      font-size: 20px;
-      letter-spacing: -0.01em;
-    }
-    ul{ margin: 10px 0 0 18px; }
-    li{ margin: 8px 0; }
-
-    .grid{
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 860px){
-      .grid{ grid-template-columns: 1fr 1fr; }
-    }
-
-    .grid-3{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .mini-card{
-      background: rgba(255,255,255,.03);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .mini-card h3{ margin: 0 0 6px; }
-    .mini-card ul{ margin: 10px 0 0; padding-left: 18px; }
-    @media (max-width: 860px){
-      .grid-3{ grid-template-columns: 1fr; }
-    }
-
-    /* Photo */
     .avatar{
       width: 120px;
       height: 120px;
@@ -194,102 +262,52 @@
       border: 1px solid var(--border);
       background: rgba(255,255,255,.03);
       display: block;
-      margin: 14px 0 10px;
+      margin: 0 0 16px;
     }
 
-    /* Badges + Six Sigma gallery */
-    .badges{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top:10px;
+    .links{
+      margin: 18px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
-    .badge{
-      padding:8px 12px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background: rgba(255,255,255,.03);
-      color: var(--text);
-      font-size: 13px;
-    }
-    .kit-grid{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:14px;
-      margin-top: 12px;
-    }
-    @media (min-width: 860px){
-      .kit-grid{ grid-template-columns: 1fr 1fr; }
-    }
-    .figure{
-      border:1px solid var(--border);
-      border-radius:16px;
-      overflow:hidden;
-      background: rgba(255,255,255,.02);
-    }
-    .figure img{
-      width:100%;
-      display:block;
-    }
-    .figure .cap{
-      padding:12px 14px;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-    }
-
-    footer{
-      border-top: 1px solid var(--border);
-      padding: 18px;
-      text-align: center;
-      color: var(--muted);
-    }
-    .lang-switch{
-      margin-left: auto;
-      display: inline-flex;
-      gap: 8px;
-      padding: 4px;
+    .pill{
+      display: inline-block;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.10);
+      border: 1px solid var(--border);
       background: rgba(255,255,255,.03);
-    }
-
-    .lang-pill{
-      color: var(--muted);
       text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      line-height: 1;
-    }
-
-    .lang-pill:hover{
       color: var(--text);
-      border-color: rgba(56,189,248,.35);
+      transition: border-color .2s, background .2s;
     }
+    .pill:hover{ border-color: rgba(56,189,248,.45); text-decoration: none; }
+    .pill.primary{
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04121c;
+      font-weight: 600;
+    }
+    .pill.primary:hover{ background: #7dd3fc; border-color: #7dd3fc; }
 
-    .lang-pill.is-active{
-      color: var(--text);
-      background: var(--navActive);
-      border-color: var(--navActiveBorder);
+    .meta{
+      margin: 16px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 14px;
     }
     .flag{
-      display:inline-block;
+      display: inline-block;
       width: 16px;
       height: 12px;
       border-radius: 2px;
       box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset;
-      vertical-align: -2px;
-      margin: 0 6px 0 2px;
+      vertical-align: -1px;
+      margin-right: 6px;
     }
-
-    /* Guatemala */
-    .flag-gt{
-      background: linear-gradient(90deg,#5bc0ff 0 33.33%, #ffffff 33.33% 66.66%, #5bc0ff 66.66% 100%);
-    }
-
-    /* USA */
+    .flag-gt{ background: linear-gradient(90deg,#5bc0ff 0 33.33%, #ffffff 33.33% 66.66%, #5bc0ff 66.66% 100%); }
     .flag-us{
       background:
         repeating-linear-gradient(#b91c1c 0 8%, #ffffff 8% 16%),
@@ -298,361 +316,344 @@
       background-position: 0 0, 0 0;
       background-repeat: no-repeat;
     }
-.nav-sub{
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 18px 10px;
-  display: flex;
-  justify-content: flex-end; /* lo manda a la derecha */
-}
-.nav-sub-link{
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(255,255,255,.03);
-  color: var(--text);
-  text-decoration: none;
-  font-size: 13px;
-}
 
-.nav-sub-link:hover{
-  border-color: rgba(56,189,248,.45);
-  text-decoration: none;
-}
-/* LOGO en navbar (no estilo pill) */
-.nav a.logo-link{
-  padding: 0;
-  border: none;
-  background: transparent;
-  border-radius: 0;
-}
+    /* ========== CONTENT ========== */
+    h2{
+      margin: 0 0 14px;
+      font-size: clamp(20px, 3vw, 24px);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    h3{ margin: 0 0 8px; font-size: 17px; }
+    .block{ margin-top: 40px; }
+    .block > h2{ margin-bottom: 14px; }
 
-.logo-link{
-  display:flex;
-  align-items:center;
-  margin-right: 50px;
-}
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.20);
+    }
+    .card + .card, .card + .grid, .grid + .card, .grid-3 + .card{ margin-top: 14px; }
+    .card > h2:first-child{ margin-top: 0; }
+    .card p{ margin: 0 0 10px; }
+    .card p:last-child{ margin-bottom: 0; }
 
-.site-logo{
-  height:100px;
-  width:auto;
-  display:block;
-}
-/* ===== SaaS premium logo treatment ===== */
+    ul{ margin: 10px 0 0; padding-left: 20px; }
+    li{ margin: 7px 0; }
 
-/* Asegura que el logo NO herede el estilo "pill" del menú */
-.nav a.logo-link{
-  padding: 0;
-  border: none;
-  background: transparent;
-  border-radius: 0;
-}
+    .grid{ display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3{ display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 700px){
+      .grid, .grid-3{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 980px){
+      .grid-3{ grid-template-columns: repeat(3, 1fr); }
+    }
 
-/* Contenedor del logo */
-.logo-link{
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-right: 18px;
-  isolation: isolate;
-}
+    .mini-card{
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .mini-card h3{ color: var(--accent); }
+    .mini-card ul{ font-size: 14.5px; }
 
-/* Halo suave detrás del logo */
-.logo-link::before{
-  content:"";
-  position:absolute;
-  inset: -18px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 40% 40%,
-    rgba(56,189,248,.20) 0%,
-    rgba(56,189,248,0) 60%);
-  filter: blur(10px);
-  opacity: .70;
-  z-index: -1;
-  transform: scale(.98);
-  animation: haloPulse 7s ease-in-out infinite;
-}
+    .skills-col{ font-size: 14.5px; }
+    .skills-col strong{ color: var(--accent); }
+    .skills-col ul{ padding-left: 18px; }
 
-/* Logo 3D: quieto → giro lateral → quieto (cada 10s) */
-.site-logo{
-  display:block;
-  height: 80px;
-  width:auto;
+    .project h3{ margin-bottom: 12px; }
 
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+    /* Badges + figures */
+    .badges{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .badge{
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      font-size: 13px;
+    }
+    .kit-grid{ display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+    @media (min-width: 700px){ .kit-grid{ grid-template-columns: 1fr 1fr; } }
 
-  filter: drop-shadow(0 0 18px rgba(56,189,248,.18));
-  animation: logo3DSpinPause 10s ease-in-out infinite;
-  transition: transform .35s ease, filter .35s ease;
-}
+    .figure{
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,.02);
+    }
+    .figure img{ width: 100%; display: block; }
+    .figure figcaption{
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    .figure.wide{ margin-top: 18px; }
 
-/* Hover premium */
-.logo-link:hover .site-logo{
-  transform: perspective(800px) rotateY(-12deg) scale(1.03);
-  filter: drop-shadow(0 0 18px rgba(56,189,248,.45));
-}
+    .contact-list{ list-style: none; padding: 0; margin: 0; }
+    .contact-list li{ margin: 10px 0; }
 
-/* Reduce motion */
-@media (prefers-reduced-motion: reduce){
-  .site-logo, .logo-link::before{
-    animation: none !important;
-  }
-}
+    /* Stats */
+    .stats{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (min-width: 700px){ .stats{ grid-template-columns: repeat(4, 1fr); } }
+    .stat{
+      background: rgba(56,189,248,.06);
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat strong{
+      display: block;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.1;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .stat span{ display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
 
-/* Animaciones */
-@keyframes haloPulse{
-  0%   { opacity: .55; transform: scale(.96); }
-  50%  { opacity: .95; transform: scale(1.05); }
-  100% { opacity: .55; transform: scale(.96); }
-}
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
 
-@keyframes logo3DSpinPause{
-  0%   { transform: perspective(800px) rotateY(0deg); }
-  70%  { transform: perspective(800px) rotateY(0deg); }
-  85%  { transform: perspective(800px) rotateY(360deg); }
-  100% { transform: perspective(800px) rotateY(360deg); }
-}
+    footer{
+      border-top: 1px solid var(--border);
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
+    /* ========== BACKGROUND (always behind) ========== */
+    html::before{
+      content: "";
+      position: fixed;
+      top: -60px; right: 0; bottom: 0; left: 0;
+      pointer-events: none;
+      z-index: -9999;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 10s linear infinite;
+    }
+    html::after{
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -9998;
+      background: linear-gradient(135deg, transparent 0%, rgba(56,189,248,0) 46%, rgba(56,189,248,.22) 50%, rgba(56,189,248,0) 54%, transparent 100%);
+      opacity: 0;
+      animation: energyWave 30s linear infinite;
+    }
 
-/* ========= BACKGROUND GRID (siempre atrás) ========= */
+    @keyframes gridMove{ from{ transform: translateY(0); } to{ transform: translateY(60px); } }
+    @keyframes energyWave{
+      0%   { transform: translateX(-120%); opacity: 0; }
+      6%   { opacity: .55; }
+      14%  { transform: translateX(120%); opacity: .35; }
+      20%  { opacity: 0; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+    @keyframes haloPulse{
+      0%, 100% { opacity: .55; transform: scale(.96); }
+      50%      { opacity: .95; transform: scale(1.05); }
+    }
+    @keyframes logo3DSpinPause{
+      0%, 70%   { transform: perspective(800px) rotateY(0deg); }
+      85%, 100% { transform: perspective(800px) rotateY(360deg); }
+    }
 
-html::before{
-  content:"";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -9999;
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
+      html::before, html::after, .site-logo, .logo-link::before{ animation: none !important; }
+    }
 
-  background-image:
-    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-
-  background-size: 60px 60px;
-  opacity: 1;
-  animation: gridMove 60s linear infinite;
-}
-
-@keyframes gridMove{
-  from{ transform: translateY(0); }
-  to{ transform: translateY(60px); }
-}
-
-/* Energy scan cada 30s */
-html::after{
-  content:"";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -9998;
-
-  background: linear-gradient(
-    135deg,
-    transparent 0%,
-    rgba(56,189,248,0) 46%,
-    rgba(56,189,248,0.22) 50%,
-    rgba(56,189,248,0) 54%,
-    transparent 100%
-  );
-
-  opacity: 0;
-  animation: energyWave 30s linear infinite;
-}
-
-@keyframes energyWave{
-  0%   { transform: translateX(-120%); opacity: 0; }
-  6%   { opacity: .55; }
-  14%  { transform: translateX(120%); opacity: .35; }
-  20%  { opacity: 0; }
-  100% { transform: translateX(120%); opacity: 0; }
-}
+    @media (max-width: 560px){
+      .site-logo{ height: 44px; }
+      .hero .wrap{ padding-top: 32px; }
+    }
+    .form-actions{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   </style>
 </head>
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Oscar Alejandro Monzon</title>
-
-  <link rel="icon" type="image/png" sizes="64x64" href="monzon_logo_64.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="monzon_logo_64.png">
-  <link rel="apple-touch-icon" href="monzon_logo_64.png">
-
-</head>
-  
-<script>
-localStorage.setItem("siteLang","en");
-</script>
-  
-<body>
+<body id="top">
+  <a class="skip-link" href="#overview">Saltar al contenido</a>
 
   <!-- MENU -->
-<nav class="nav">
-  <div class="nav-inner">
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#top" class="logo-link" aria-label="Home">
+        <img src="monzon_logo_256.png" class="site-logo" alt="Logo de Monzón" width="56" height="56" />
+      </a>
 
-    <!-- LOGO -->
-    <a href="#top" class="logo-link" aria-label="Home">
-      <img src="monzon_logo_256.png" class="site-logo">
-    </a>
-      <a href="#top">↑ Inicio</a>
-      <a href="#overview">Resumen</a>
-      <a href="#projects">Proyectos</a>
-      <a href="#sixsigma">Six Sigma</a>
-      <a href="#agilepm">Agile, Gestión de Proyectos y Gestión de Riesgos</a>
-      <a href="#commercial">Customer Success</a>
-      <a href="#contact">Contacto</a>
+      <div class="nav-links">
+        <a href="#top">Inicio</a>
+        <a href="#overview">Resumen</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#sixsigma">Six Sigma</a>
+        <a href="#agilepm">Agile y PMO</a>
+        <a href="#commercial">Customer Success</a>
+        <a href="#contact">Contacto</a>
+        <a class="nav-extra" href="credentials.html?lang=es" target="_blank" rel="noopener noreferrer">Certificaciones ↗</a>
+      </div>
 
       <span class="lang-switch">
-        <a href="index.html" class="lang-pill">EN</a>
-        <a href="es.html" class="lang-pill is-active" aria-current="page">ES</a>
+        <a href="index.html" class="lang-pill" hreflang="en" lang="en">EN</a>
+        <a href="es.html" class="lang-pill is-active" aria-current="page" hreflang="es" lang="es">ES</a>
       </span>
-
     </div>
-  <!-- 👇 Segunda línea debajo del menú -->
-  <div class="nav-sub">
-    <a class="nav-sub-link" href="credentials.html" target="_blank" rel="noopener noreferrer">
-      Diplomas & Certificaciones →
-    </a>
-  </div>
-</nav></nav>
   </nav>
 
   <!-- HERO -->
-  <header id="top">
-    <main>
+  <header class="hero" id="hero">
+    <div class="wrap">
+      <img src="Picom.png" alt="Retrato de Oscar Alejandro Monzón" class="avatar" width="120" height="120" />
       <h1>Oscar Alejandro Monzón</h1>
-      <img src="Picom.png" alt="Oscar Alejandro Monzón" class="avatar" />
-
       <p class="tagline"><strong>Estrategia de Operaciones | Estrategia de Customer Success | Gestión de Proyectos</strong></p>
 
-      <p class="muted" style="max-width: 70ch; margin: 0;">
+      <p class="muted lead">
         Me especializo en construir marcos operativos escalables que impulsan el <strong>éxito del cliente</strong> y una
         <strong>entrega de proyectos</strong> predecible. Aprovechando la gobernanza basada en datos y metodologías de Six Sigma,
         transformo objetivos de negocio complejos en ejecución de equipos de alto desempeño.
       </p>
 
       <p class="links">
+        <a class="pill primary" href="cv4_es.pdf" target="_blank" rel="noopener noreferrer">Descargar CV</a>
         <a class="pill" href="https://www.linkedin.com/in/oscar-monzon-pineda/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="pill" href="mailto:amonzon.p@gmail.com">Correo</a>
-        <a class="pill" href="cv4_es.pdf" target="_blank" rel="noopener noreferrer">Ver CV</a>
+        <a class="pill" href="#contact">Contáctame</a>
       </p>
 
-      <p class="muted" style="margin: 6px 0 0;">
-        <span class="flag flag-gt" aria-hidden="true"></span>📍 Ubicación: Guatemala (Abierto a remoto) • ✈️ Disponible para viajar •
-        <span class="flag flag-us" aria-hidden="true"></span>Visa USA B1/B2 disponible
+      <p class="muted meta">
+        <span><span class="flag flag-gt" aria-hidden="true"></span>Guatemala (Abierto a remoto)</span>
+        <span>✈️ Disponible para viajar</span>
+        <span><span class="flag flag-us" aria-hidden="true"></span>Visa USA B1/B2 disponible</span>
       </p>
-    </main>
+    </div>
   </header>
 
-  <main>
+  <main class="wrap">
 
-    <!-- OVERVIEW (About + Skills + Key Wins) -->
-    <section id="overview">
-
-      <!-- ABOUT -->
-      <section class="card" id="about">
+    <!-- OVERVIEW -->
+    <section id="overview" class="block" style="margin-top:24px;">
+      <div class="card" id="about">
         <h2>Acerca de mí</h2>
-        <p style="margin: 0;">
+        <p>
           Soy un líder senior de Operaciones y Gestión de Clientes, especializado en escalar equipos de alto desempeño mediante metodologías de PMO.
           Mi experiencia se centra en cerrar la brecha entre la visión estratégica y la ejecución táctica, traduciendo datos complejos de desempeño
           en hojas de ruta claras y accionables.
+        </p>
+        <p>
           A lo largo de mi carrera —desde fundar una Travel School hasta liderar implementaciones de herramientas de IA— me he enfocado en construir
           sistemas de coaching estructurados y estandarizar ciclos de vida de proyectos (Charter, Gestión de Riesgos, Gantt).
-          Este enfoque asegura que cada estrategia de customer success y cambio operacional se entregue a tiempo, dentro del alcance,
+          Este enfoque asegura que cada estrategia de customer success y cambio operacional se entregue a tiempo, dentro del alcance
           y alineado con las expectativas de los stakeholders.
+        </p>
+        <p>
           Me motiva transformar la ambigüedad en orden, fortalecer la ejecución mediante mejora continua y entregar resultados medibles
           que mejoren tanto la experiencia del colaborador como el impacto en el negocio del cliente.
         </p>
-      </section>
+      </div>
 
-      <!-- SKILLS -->
-      <section class="card" id="skills">
+      <div class="stats" aria-label="Datos destacados">
+        <div class="stat"><strong>17+</strong><span>Años en BPO y Servicios Financieros</span></div>
+        <div class="stat"><strong>300+</strong><span>FTEs liderados en múltiples cuentas de EE. UU.</span></div>
+        <div class="stat"><strong>35%</strong><span>Crecimiento interanual sostenido</span></div>
+        <div class="stat"><strong>25%</strong><span>Reducción de la atrición temprana</span></div>
+      </div>
+
+      <div class="card" id="skills">
         <h2>Especialidades clave</h2>
         <div class="grid-3" style="margin-top:0;">
-          <div style="font-size: 14px;">
-            <strong style="color:var(--accent)">Gestión de Operaciones</strong>
-            <ul style="margin-left:15px; padding:0;">
-              <li>Diseño y optimización de procesos</li>
-              <li>Planeación de recursos y capacidad</li>
+          <div class="skills-col">
+            <strong>Gestión de Operaciones</strong>
+            <ul>
+              <li>Responsabilidad de P&amp;L, margen y presupuesto anual</li>
+              <li>Lideré a unos 25 reportes directos y más de 300 indirectos en varios países</li>
               <li>Gestión de KPIs, cuartiles y marcos de coaching</li>
             </ul>
           </div>
-          <div style="font-size: 14px;">
-            <strong style="color:var(--accent)">Customer Success</strong>
-            <ul style="margin-left:15px; padding:0;">
-              <li>Estrategia de cuenta y retención</li>
+          <div class="skills-col">
+            <strong>Customer Success</strong>
+            <ul>
+              <li>Estrategia de cuenta y retención (35 % de crecimiento interanual)</li>
               <li>Planes de crecimiento de NPS y CSAT</li>
               <li>Alineación con stakeholders (C-level)</li>
             </ul>
           </div>
-          <div style="font-size: 14px;">
-            <strong style="color:var(--accent)">Gestión de Proyectos</strong>
-            <ul style="margin-left:15px; padding:0;">
-              <li>Ciclo de vida end-to-end (PMO)</li>
+          <div class="skills-col">
+            <strong>Gestión de Proyectos</strong>
+            <ul>
+              <li>Ciclo de vida end-to-end (PMO) en programas globales</li>
               <li>Agile/Scrum y mitigación de riesgos</li>
               <li>Gestión del cambio (ADKAR)</li>
             </ul>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- KEY WINS -->
-      <section id="wins">
+      <div id="wins" class="block" style="margin-top:28px;">
         <h2>Logros clave y gobernanza de proyectos</h2>
         <div class="card">
-          <ul>
-            <li><strong>Crecimiento del portafolio:</strong> Impulsé un crecimiento interanual de 35% al institucionalizar gobernanza operativa y marcos de partnership con clientes.</li>
+          <ul style="margin-top:0;">
+            <li><strong>Crecimiento del portafolio:</strong> Impulsé un crecimiento interanual de 35 % al institucionalizar gobernanza operativa y marcos de partnership con clientes.</li>
             <li><strong>Estrategia NPS:</strong> Diseñé un sistema de mejora continua que incrementó NPS mediante estandarización de procesos.</li>
             <li><strong>Gestión de proyectos:</strong> Lideré el ciclo de vida de “Travel School”: desde <strong>Project Charter</strong> hasta gestión de stakeholders de <strong>GDS</strong>.</li>
             <li><strong>Infraestructura PMO:</strong> Arquitecté scorecards de desempeño y <strong>Risk Logs</strong> para impulsar accountability y resultados basados en datos.</li>
           </ul>
         </div>
-      </section>
-
+      </div>
     </section>
-    <!-- END OVERVIEW -->
 
     <!-- PROJECTS -->
-    <section id="projects">
+    <section id="projects" class="block">
       <h2>Proyectos / Casos de estudio</h2>
-
       <div class="grid">
-        <!-- PROJECT 1 -->
-        <div class="card">
-          <h3 style="margin: 0 0 10px;">Marco de gobernanza operativa</h3>
-          <p style="margin: 0 0 10px;"><strong>Enfoque:</strong> Escalar desempeño mediante estandarización PMO e integridad de datos.</p>
-          <p style="margin: 0 0 10px;"><strong>Metodología:</strong> Establecí <strong>gobernanza de KPIs</strong>, scorecards y rutinas de ejecución (Sprints/Reviews) vinculadas a ROI.</p>
-          <p style="margin: 0 0 10px;"><strong>Entregables:</strong> Dashboards de desempeño, gestión por cuartiles, marcos de coaching, reportes a stakeholders.</p>
-          <p style="margin: 0;"><strong>Impacto:</strong> Institucionalicé accountability y sostuve 35% de crecimiento YoY.</p>
-        </div>
+        <article class="card project">
+          <h3>Marco de gobernanza operativa</h3>
+          <p><strong>Enfoque:</strong> Escalar desempeño mediante estandarización PMO e integridad de datos.</p>
+          <p><strong>Metodología:</strong> Establecí <strong>gobernanza de KPIs</strong>, scorecards y rutinas de ejecución (Sprints/Reviews) vinculadas a ROI.</p>
+          <p><strong>Entregables:</strong> Dashboards de desempeño, gestión por cuartiles, marcos de coaching, reportes a stakeholders.</p>
+          <p><strong>Impacto:</strong> Institucionalicé accountability y sostuve 35 % de crecimiento interanual.</p>
+        </article>
 
-        <!-- PROJECT 2 -->
-        <div class="card">
-          <h3 style="margin: 0 0 10px;">Lanzamiento de programa: Travel Foundations</h3>
-          <p style="margin: 0 0 10px;"><strong>Enfoque:</strong> Reducir atrición mediante habilitación estructurada y onboarding técnico.</p>
-          <p style="margin: 0 0 10px;"><strong>Ejecución:</strong> Gestioné el ciclo de vida end-to-end: <strong>Project Charter</strong>, asignación de recursos e integración GDS (Amadeus/Sabre).</p>
-          <p style="margin: 0 0 10px;"><strong>Stakeholders:</strong> Proveedores globales de GDS, reclutamiento y operaciones de training.</p>
-          <p style="margin: 0;"><strong>Impacto:</strong> Reduje 25% la atrición temprana y aceleré el speed-to-proficiency.</p>
-        </div>
+        <article class="card project">
+          <h3>Lanzamiento de programa: Travel Foundations</h3>
+          <p><strong>Enfoque:</strong> Reducir atrición mediante habilitación estructurada y onboarding técnico.</p>
+          <p><strong>Ejecución:</strong> Gestioné el ciclo de vida end-to-end: <strong>Project Charter</strong>, asignación de recursos e integración GDS (Amadeus/Sabre).</p>
+          <p><strong>Stakeholders:</strong> Proveedores globales de GDS, reclutamiento y operaciones de training.</p>
+          <p><strong>Impacto:</strong> Reduje 25 % la atrición temprana y aceleré el speed-to-proficiency.</p>
+        </article>
       </div>
     </section>
 
     <!-- SIX SIGMA -->
-    <section id="sixsigma">
+    <section id="sixsigma" class="block">
       <h2>Six Sigma (DMAIC) | Excelencia Operacional</h2>
-
-      <p class="muted" style="margin-top:6px;">
-        Certificación Yellow Belt • Green Belt en progreso.
-      </p>
+      <p class="muted" style="margin:-6px 0 14px;">Certificado Six Sigma Yellow Belt y Green Belt.</p>
 
       <div class="card">
-        <p style="margin:0 0 12px;">
+        <p>
           Aplico la metodología <strong>DMAIC</strong> para diagnosticar brechas de desempeño, priorizar causas raíz e implementar mejoras
           medibles, escalables y sostenibles a través de equipos y procesos.
         </p>
 
-        <div class="badges">
+        <div class="badges" aria-label="Herramientas de Six Sigma">
           <span class="badge">DMAIC</span>
           <span class="badge">RCA (5 Whys)</span>
           <span class="badge">Pareto</span>
@@ -663,7 +664,7 @@ localStorage.setItem("siteLang","en");
           <span class="badge">Glidepaths y scorecards</span>
         </div>
 
-        <ul style="margin-top:14px;">
+        <ul style="margin-top:16px;">
           <li><strong>Definir:</strong> Alinear stakeholders en el problema, alcance y métricas de éxito.</li>
           <li><strong>Medir:</strong> Establecer líneas base y segmentar desempeño con dashboards de KPIs.</li>
           <li><strong>Analizar:</strong> Identificar drivers con Pareto, Ishikawa, dispersión/correlación y análisis de distribución.</li>
@@ -673,120 +674,117 @@ localStorage.setItem("siteLang","en");
       </div>
 
       <div class="kit-grid">
-        <div class="figure">
-          <img src="paretov2.png" alt="Gráfico de Pareto">
-          <div class="cap"><strong>Pareto:</strong> Prioriza los “pocos vitales” que generan la mayor parte del impacto.</div>
-        </div>
-
-        <div class="figure">
-          <img src="histogramav2.png" alt="Histograma">
-          <div class="cap"><strong>Histograma:</strong> Entiende distribución, variación y outliers para elegir acciones correctas.</div>
-        </div>
-
-        <div class="figure">
-          <img src="fishbonev2.png" alt="Diagrama de Ishikawa">
-          <div class="cap"><strong>Ishikawa:</strong> Mapea causas raíz en Personas / Proceso / Herramientas / Política / Entorno.</div>
-        </div>
-
-        <div class="figure">
-          <img src="scatterv2.png" alt="Gráfico de dispersión">
-          <div class="cap"><strong>Dispersión:</strong> Valida relaciones (p. ej., adherencia vs AHT, QA vs NPS) y enfoca mejoras.</div>
-        </div>
+        <figure class="figure">
+          <img src="paretov2.png" alt="Gráfico de Pareto" loading="lazy" />
+          <figcaption><strong>Pareto:</strong> Prioriza los “pocos vitales” que generan la mayor parte del impacto.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="histogramav2.png" alt="Histograma" loading="lazy" />
+          <figcaption><strong>Histograma:</strong> Entiende distribución, variación y outliers para elegir acciones correctas.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="fishbonev2.png" alt="Diagrama de Ishikawa" loading="lazy" />
+          <figcaption><strong>Ishikawa:</strong> Mapea causas raíz en Personas / Proceso / Herramientas / Política / Entorno.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="scatterv2.png" alt="Gráfico de dispersión" loading="lazy" />
+          <figcaption><strong>Dispersión:</strong> Valida relaciones (p. ej., adherencia vs AHT, QA vs NPS) y enfoca mejoras.</figcaption>
+        </figure>
       </div>
 
-      <div class="card" style="margin-top:14px;">
-        <p style="margin:0;" class="muted">
-          Este toolkit apoya tanto la ejecución operativa como la comunicación ejecutiva—convirtiendo datos en decisiones.
+      <p class="muted" style="margin:16px 0 0;">
+        Este toolkit apoya tanto la ejecución operativa como la comunicación ejecutiva—convirtiendo datos en decisiones.
+      </p>
+    </section>
+
+    <!-- AGILE / PMO -->
+    <section id="agilepm" class="block">
+      <div class="card">
+        <h2>Entrega Agile, PMO y Estrategia de Riesgos</h2>
+        <p>
+          Implemento marcos robustos que combinan entrega Agile (Scrum) con estándares PMO para asegurar
+          ejecución predecible, sinergia cross-funcional y alineación estratégica con el ROI del negocio.
         </p>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>Liderazgo Agile</h3>
+            <p class="muted" style="margin:0;">Scrum Master Certificado (ScrumStudy)</p>
+            <ul>
+              <li>Facilitación de Sprints, Reviews y Retrospectives.</li>
+              <li>Optimización del backlog y mapeo de user stories para entregar valor.</li>
+              <li>Eliminación de bloqueadores sistémicos para acelerar velocidad y cadencia del equipo.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h3>PMO y ciclo de vida del proyecto</h3>
+            <ul>
+              <li>Gestión end-to-end de <strong>ciclos de vida de proyectos</strong> (inicio a cierre).</li>
+              <li>Experiencia en <strong>WBS</strong>, ruta crítica y mapeo de dependencias.</li>
+              <li>Establecimiento de <strong>gobernanza de stakeholders</strong> y cadencias de reporte.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h3>Control estratégico de riesgos</h3>
+            <ul>
+              <li>Diseño de <strong>Risk Logs (RAID)</strong> con matrices de impacto y probabilidad.</li>
+              <li>Ejecución de mitigación proactiva y planificación de contingencias.</li>
+              <li>Optimización del <strong>triángulo de hierro</strong> (costo, tiempo, calidad).</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="figure wide">
+          <img src="roadmap.png" alt="Roadmap Agile y cronograma del proyecto" loading="lazy" />
+          <figcaption>
+            <strong>Roadmap de entrega y cronograma de ejecución:</strong>
+            Vista end-to-end alineada a discovery Agile, ejecución y gobernanza de riesgos.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- AGILE PM -->
-    <section id="agilepm" class="card">
-      <h2>Entrega Agile, PMO y Estrategia de Riesgos</h2>
-      <p>
-        Implemento marcos robustos que combinan entrega Agile (Scrum) con estándares PMO para asegurar
-        ejecución predecible, sinergia cross-funcional y alineación estratégica con el ROI del negocio.
-      </p>
+    <!-- CUSTOMER SUCCESS -->
+    <section id="commercial" class="block">
+      <div class="card">
+        <h2>Customer Success</h2>
+        <p>
+          Aporto experiencia comercial y de customer success construida en entornos BPO enterprise—gestionando relaciones con clientes,
+          impulsando resultados de desempeño e identificando oportunidades de crecimiento que se traducen directamente a roles de Customer Success y Key Account Manager.
+        </p>
 
-      <div class="grid-3">
-        <div class="mini-card">
-          <h3>Liderazgo Agile</h3>
-          <p class="muted">Certified Scrum Master (CSM)</p>
-          <ul>
-            <li>Facilitación de Sprints, Reviews y Retrospectives.</li>
-            <li>Optimización del backlog y mapeo de user stories para entregar valor.</li>
-            <li>Eliminación de bloqueadores sistémicos para acelerar velocidad y cadencia del equipo.</li>
-          </ul>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>Gestión de clientes y stakeholders</h3>
+            <ul>
+              <li>Comunicación ejecutiva y alineación (C-level / VP / Director)</li>
+              <li>Gestión de expectativas, manejo de escalaciones y soporte a la toma de decisiones</li>
+              <li>Business Reviews tipo QBR: narrativa de desempeño, riesgos y siguientes pasos</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h3>Entrega de valor y retención</h3>
+            <ul>
+              <li>Traducir KPIs en planes de acción que protejan la experiencia del cliente</li>
+              <li>Impulsar adopción de rutinas operativas (gobernanza, cadencia, accountability)</li>
+              <li>Señales de riesgo: identificar drivers de churn e implementar planes de mitigación</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h3>Crecimiento (Upsell / Cross-sell)</h3>
+            <ul>
+              <li>Identificar oportunidades de expansión según necesidades del cliente y brechas de desempeño</li>
+              <li>Construir business cases (capacidad, costo/beneficio, ROI) para soportar decisiones</li>
+              <li>Colaborar cross-funcionalmente para ejecutar mejoras escalables</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="mini-card">
-          <h3>PMO y ciclo de vida del proyecto</h3>
-          <ul>
-            <li>Gestión end-to-end de <strong>ciclos de vida de proyectos</strong> (inicio a cierre).</li>
-            <li>Experiencia en <strong>WBS</strong>, ruta crítica y mapeo de dependencias.</li>
-            <li>Establecimiento de <strong>gobernanza de stakeholders</strong> y cadencias de reporte.</li>
-          </ul>
-        </div>
-
-        <div class="mini-card">
-          <h3>Control estratégico de riesgos</h3>
-          <ul>
-            <li>Diseño de <strong>Risk Logs (RAID)</strong> con matrices de impacto y probabilidad.</li>
-            <li>Ejecución de mitigación proactiva y planificación de contingencias.</li>
-            <li>Optimización del <strong>triángulo de hierro</strong> (costo, tiempo, calidad).</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Roadmap & Project Timeline -->
-      <div class="figure" style="margin-top: 18px;">
-        <img src="roadmap.png" alt="Roadmap Agile y cronograma del proyecto">
-        <div class="cap">
-          <strong>Roadmap de entrega y cronograma de ejecución:</strong>
-          Vista end-to-end alineada a discovery Agile, ejecución y gobernanza de riesgos.
-        </div>
-      </div>
-    </section>
-
-    <section id="commercial" class="card">
-      <h2>Customer Success</h2>
-      <p>
-        Aporto experiencia comercial y de customer success construida en entornos BPO enterprise—gestionando relaciones con clientes,
-        impulsando resultados de desempeño e identificando oportunidades de crecimiento que se traducen directamente a roles de Customer Success y Key Account Manager.
-      </p>
-
-      <div class="grid-3">
-        <div class="mini-card">
-          <h3>Gestión de clientes y stakeholders</h3>
-          <ul>
-            <li>Comunicación ejecutiva y alineación (C-level / VP / Director)</li>
-            <li>Gestión de expectativas, manejo de escalaciones y soporte a la toma de decisiones</li>
-            <li>Business Reviews tipo QBR: narrativa de desempeño, riesgos y siguientes pasos</li>
-          </ul>
-        </div>
-
-        <div class="mini-card">
-          <h3>Entrega de valor y retención</h3>
-          <ul>
-            <li>Traducir KPIs en planes de acción que protejan la experiencia del cliente</li>
-            <li>Impulsar adopción de rutinas operativas (gobernanza, cadencia, accountability)</li>
-            <li>Señales de riesgo: identificar drivers de churn e implementar planes de mitigación</li>
-          </ul>
-        </div>
-
-        <div class="mini-card">
-          <h3>Crecimiento (Upsell / Cross-sell)</h3>
-          <ul>
-            <li>Identificar oportunidades de expansión según necesidades del cliente y brechas de desempeño</li>
-            <li>Construir business cases (capacidad, costo/beneficio, ROI) para soportar decisiones</li>
-            <li>Colaborar cross-funcionalmente para ejecutar mejoras escalables</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:14px;">
-        <p class="muted" style="margin:0;">
+        <p class="muted" style="margin-top:16px;">
           Esta sección muestra mi experiencia en customer success y gestión de cuentas—alineando la entrega a resultados de negocio,
           construyendo confianza con stakeholders e identificando oportunidades de expansión.
         </p>
@@ -794,98 +792,69 @@ localStorage.setItem("siteLang","en");
     </section>
 
     <!-- CONTACT -->
-    <section class="card" id="contact">
-      <h2>Contacto</h2>
-
-      <p style="margin: 0 0 8px;">✉️ Correo:
-        <a href="mailto:amonzon.p@gmail.com">amonzon.p@gmail.com</a>
-      </p>
-
-      <p style="margin: 0 0 8px;">🔗 LinkedIn:
-        <a href="https://www.linkedin.com/in/oscar-monzon-pineda/" target="_blank" rel="noopener noreferrer">
-          oscar-monzon-pineda
-        </a>
-      </p>
-
-      <p style="margin: 0 0 8px;">📞 🇬🇹 Teléfono:
-        <a href="tel:+50247684580">(+502) 4768-4580</a>
-        &nbsp;|&nbsp;
-        <a href="https://wa.me/50247684580" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </p>
+    <section id="contact" class="block">
+      <div class="card">
+        <h2>Contacto</h2>
+        <p class="muted">¿Te interesa trabajar juntos? Escríbeme por correo o conecta conmigo en LinkedIn.</p>
+        <div class="form-actions">
+          <a class="pill primary" href="mailto:amonzon.p@gmail.com?subject=Contacto%20desde%20portafolio">Escríbeme por correo</a>
+          <a class="pill" href="https://www.linkedin.com/in/oscar-monzon-pineda/" target="_blank" rel="noopener noreferrer">Conecta en LinkedIn</a>
+        </div>
+      </div>
     </section>
 
   </main>
 
   <footer>
-    © <span id="y"></span> Oscar Alejandro Monzon
-    <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+    © <span id="y"></span> Oscar Alejandro Monzón
   </footer>
 
   <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+    document.getElementById("y").textContent = new Date().getFullYear();
 
-    const sectionIds = navLinks
-      .map(a => a.getAttribute('href').slice(1))
-      .filter(id => document.getElementById(id));
+    document.addEventListener("DOMContentLoaded", () => {
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      const sections = navLinks
+        .map(a => document.getElementById(a.getAttribute("href").slice(1)))
+        .filter(Boolean);
+      // "Home" points to #top (body) → use hero for position checks
+      const topLink = navLinks.find(a => a.getAttribute("href") === "#top");
 
-    const sections = sectionIds.map(id => document.getElementById(id));
-
-    function setActive(id){
-      navLinks.forEach(a => a.classList.remove('active'));
-      const link = navLinks.find(a => a.getAttribute('href') === '#' + id);
-      if (link) link.classList.add('active');
-    }
-
-    // Scrollspy usando posición real en pantalla (más confiable)
-    function getCurrentSection(){
-      // ajusta según tu nav sticky
-      const offset = 110;
-
-      // buscamos la sección cuyo top esté más cercano (pero no mayor) al offset
-      let current = 'top';
-      let bestTop = -Infinity;
-
-      for (const s of sections) {
-        const top = s.getBoundingClientRect().top; // relativo a viewport
-        if (top <= offset && top > bestTop) {
-          bestTop = top;
-          current = s.id;
+      function setActive(link){
+        navLinks.forEach(a => a.classList.toggle("active", a === link));
+        if (link && link.scrollIntoView && link.offsetParent) {
+          const box = link.parentElement;
+          const left = link.offsetLeft - box.clientWidth / 2 + link.clientWidth / 2;
+          box.scrollTo({ left, behavior: "smooth" });
         }
       }
-      return current;
-    }
 
-    function updateActive(){
-      setActive(getCurrentSection());
-    }
-
-    // Click = activo inmediato + recheck después del scroll suave
-    navLinks.forEach(a => {
-      a.addEventListener('click', () => {
-        const id = a.getAttribute('href').slice(1);
-        setActive(id);
-
-        // Re-check cuando ya terminó el scroll suave (2 ticks)
-        requestAnimationFrame(() => {
-          requestAnimationFrame(updateActive);
+      function update(){
+        const offset = 110;
+        let current = topLink;
+        sections.forEach(s => {
+          if (s.id !== "top" && s.getBoundingClientRect().top <= offset) {
+            current = navLinks.find(a => a.getAttribute("href") === "#" + s.id);
+          }
         });
+        // bottom of page → last section (contact)
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+          current = navLinks.find(a => a.getAttribute("href") === "#contact");
+        }
+        setActive(current);
+      }
 
-        // y uno extra por si el browser tarda más
-        setTimeout(updateActive, 180);
-        setTimeout(updateActive, 450);
-      });
+      let ticking = false;
+      function onScroll(){
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
     });
-
-    // Init
-    setActive('top');
-    updateActive();
-
-    window.addEventListener('scroll', updateActive, { passive: true });
-    window.addEventListener('resize', updateActive);
-    window.addEventListener('hashchange', updateActive);
-  });
   </script>
-
 </body>
 </html>
