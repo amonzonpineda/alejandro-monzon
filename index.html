@@ -12,7 +12,7 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Oscar Alejandro Monzón — Operations, Customer Success & Project Management</title>
+  <title>Oscar Alejandro Monzón | Operations, Customer Success & Project Management</title>
   <meta name="description" content="Operations Strategy | Customer Success Strategy | Project Management. Scalable operational frameworks, Six Sigma and PMO governance that drive client success and predictable delivery." />
   <meta name="theme-color" content="#0b0f1a" />
   <meta name="color-scheme" content="dark" />
@@ -23,7 +23,7 @@
 
   <!-- Social preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Oscar Alejandro Monzón — Portfolio" />
+  <meta property="og:title" content="Oscar Alejandro Monzón | Portfolio" />
   <meta property="og:description" content="Operations Strategy | Customer Success Strategy | Project Management" />
   <meta property="og:image" content="monzon_logo_256.png" />
 
@@ -49,14 +49,14 @@
   <style>
     :root{
       --max: 1200px;
-      --bg: #0b0f1a;
-      --card: #111827;
-      --text: #e5e7eb;
-      --muted: #a1a1aa;
-      --border: rgba(255,255,255,.10);
-      --accent: #38bdf8;
-      --navActive: rgba(56,189,248,.18);
-      --navActiveBorder: rgba(56,189,248,.55);
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6672;
+      --border: rgba(15,23,42,.12);
+      --accent: #1f4e79;
+      --navActive: rgba(31,78,121,.10);
+      --navActiveBorder: rgba(31,78,121,.45);
       --nav-h: 76px;
     }
     *{ box-sizing: border-box; }
@@ -86,7 +86,7 @@
       top: -60px;
       z-index: 100;
       background: var(--accent);
-      color: #04121c;
+      color: #ffffff;
       padding: 8px 14px;
       border-radius: 999px;
       font-weight: 600;
@@ -99,10 +99,10 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11,15,26,.82);
+      background: rgba(255,255,255,.94);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(15,23,42,.08);
     }
     .nav-inner{
       max-width: var(--max);
@@ -131,8 +131,8 @@
       text-decoration: none;
       padding: 8px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.04);
       font-size: 14px;
       line-height: 1.2;
       white-space: nowrap;
@@ -140,7 +140,7 @@
     }
     .nav-links a:hover,
     .nav-extra:hover{
-      border-color: rgba(56,189,248,.45);
+      border-color: rgba(31,78,121,.50);
       text-decoration: none;
     }
     .nav-links a.active{
@@ -157,30 +157,17 @@
       margin-right: 10px;
       isolation: isolate;
     }
-    .logo-link::before{
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 40% 40%, rgba(56,189,248,.20) 0%, rgba(56,189,248,0) 60%);
-      filter: blur(10px);
-      opacity: .7;
-      z-index: -1;
-      animation: haloPulse 7s ease-in-out infinite;
-    }
+    .logo-link{ background: #0f2a44; padding: 6px 12px; border-radius: 12px; }
     .site-logo{
       display: block;
       height: 56px;
       width: auto;
       backface-visibility: hidden;
-      filter: drop-shadow(0 0 14px rgba(56,189,248,.20));
-      animation: logo3DSpinPause 10s ease-in-out infinite;
       transition: transform .35s ease, filter .35s ease;
     }
     .logo-link:hover .site-logo{
       animation: none;
       transform: perspective(800px) rotateY(-12deg) scale(1.03);
-      filter: drop-shadow(0 0 18px rgba(56,189,248,.45));
     }
 
     /* Language switch */
@@ -190,8 +177,8 @@
       gap: 4px;
       padding: 3px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.04);
     }
     .lang-pill{
       color: var(--muted);
@@ -202,7 +189,7 @@
       font-size: 13px;
       line-height: 1;
     }
-    .lang-pill:hover{ color: var(--text); border-color: rgba(56,189,248,.35); text-decoration: none; }
+    .lang-pill:hover{ color: var(--text); border-color: rgba(31,78,121,.40); text-decoration: none; }
     .lang-pill.is-active{ color: var(--text); background: var(--navActive); border-color: var(--navActiveBorder); }
 
     section{ scroll-margin-top: calc(var(--nav-h) + 12px); }
@@ -220,21 +207,6 @@
       position: relative;
       overflow: hidden;
       scroll-margin-top: 0;
-    }
-    .hero::after{
-      content: "";
-      position: absolute;
-      inset: -40px -80px;
-      pointer-events: none;
-      background-image:
-        radial-gradient(900px 380px at 18% 10%, rgba(56,189,248,.22), transparent 60%),
-        url("runchart.png");
-      background-repeat: no-repeat, no-repeat;
-      background-position: center 40px, center 70px;
-      background-size: cover, min(1300px, 95vw);
-      opacity: .25;
-      filter: blur(.6px) saturate(1.4) hue-rotate(190deg) brightness(1.05);
-      mix-blend-mode: screen;
     }
     .hero .wrap{
       position: relative;
@@ -260,7 +232,7 @@
       border-radius: 999px;
       object-fit: cover;
       border: 1px solid var(--border);
-      background: rgba(255,255,255,.03);
+      background: rgba(15,23,42,.04);
       display: block;
       margin: 0 0 16px;
     }
@@ -277,19 +249,19 @@
       padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255,255,255,.03);
+      background: rgba(15,23,42,.04);
       text-decoration: none;
       color: var(--text);
       transition: border-color .2s, background .2s;
     }
-    .pill:hover{ border-color: rgba(56,189,248,.45); text-decoration: none; }
+    .pill:hover{ border-color: rgba(31,78,121,.50); text-decoration: none; }
     .pill.primary{
       background: var(--accent);
       border-color: var(--accent);
-      color: #04121c;
+      color: #ffffff;
       font-weight: 600;
     }
-    .pill.primary:hover{ background: #7dd3fc; border-color: #7dd3fc; }
+    .pill.primary:hover{ background: #2b6aa3; border-color: #2b6aa3; }
 
     .meta{
       margin: 16px 0 0;
@@ -303,7 +275,7 @@
       width: 16px;
       height: 12px;
       border-radius: 2px;
-      box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset;
+      box-shadow: 0 0 0 1px rgba(15,23,42,.12) inset;
       vertical-align: -1px;
       margin-right: 6px;
     }
@@ -333,7 +305,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.20);
+      box-shadow: 0 2px 10px rgba(15,23,42,.06);
     }
     .card + .card, .card + .grid, .grid + .card, .grid-3 + .card{ margin-top: 14px; }
     .card > h2:first-child{ margin-top: 0; }
@@ -353,8 +325,8 @@
     }
 
     .mini-card{
-      background: rgba(255,255,255,.03);
-      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(15,23,42,.04);
+      border: 1px solid rgba(15,23,42,.08);
       border-radius: 16px;
       padding: 16px;
     }
@@ -373,7 +345,7 @@
       padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255,255,255,.03);
+      background: rgba(15,23,42,.04);
       font-size: 13px;
     }
     .kit-grid{ display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
@@ -384,7 +356,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      background: rgba(255,255,255,.02);
+      background: rgba(15,23,42,.04);
     }
     .figure img{ width: 100%; display: block; }
     .figure figcaption{
@@ -407,8 +379,8 @@
     }
     @media (min-width: 700px){ .stats{ grid-template-columns: repeat(4, 1fr); } }
     .stat{
-      background: rgba(56,189,248,.06);
-      border: 1px solid rgba(56,189,248,.25);
+      background: rgba(31,78,121,.06);
+      border: 1px solid rgba(31,78,121,.25);
       border-radius: 16px;
       padding: 16px;
     }
@@ -421,14 +393,6 @@
     }
     .stat span{ display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
 
-      width: 100%;
-      font: inherit;
-      color: var(--text);
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
 
     footer{
       border-top: 1px solid var(--border);
@@ -438,50 +402,9 @@
       font-size: 14px;
     }
 
-    /* ========== BACKGROUND (always behind) ========== */
-    html::before{
-      content: "";
-      position: fixed;
-      top: -60px; right: 0; bottom: 0; left: 0;
-      pointer-events: none;
-      z-index: -9999;
-      background-image:
-        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
-      background-size: 60px 60px;
-      animation: gridMove 10s linear infinite;
-    }
-    html::after{
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -9998;
-      background: linear-gradient(135deg, transparent 0%, rgba(56,189,248,0) 46%, rgba(56,189,248,.22) 50%, rgba(56,189,248,0) 54%, transparent 100%);
-      opacity: 0;
-      animation: energyWave 30s linear infinite;
-    }
-
-    @keyframes gridMove{ from{ transform: translateY(0); } to{ transform: translateY(60px); } }
-    @keyframes energyWave{
-      0%   { transform: translateX(-120%); opacity: 0; }
-      6%   { opacity: .55; }
-      14%  { transform: translateX(120%); opacity: .35; }
-      20%  { opacity: 0; }
-      100% { transform: translateX(120%); opacity: 0; }
-    }
-    @keyframes haloPulse{
-      0%, 100% { opacity: .55; transform: scale(.96); }
-      50%      { opacity: .95; transform: scale(1.05); }
-    }
-    @keyframes logo3DSpinPause{
-      0%, 70%   { transform: perspective(800px) rotateY(0deg); }
-      85%, 100% { transform: perspective(800px) rotateY(360deg); }
-    }
-
     @media (prefers-reduced-motion: reduce){
       html{ scroll-behavior: auto; }
-      html::before, html::after, .site-logo, .logo-link::before{ animation: none !important; }
+      
     }
 
     @media (max-width: 560px){
@@ -559,7 +482,7 @@
           into clear, actionable project roadmaps.
         </p>
         <p>
-          Throughout my career—from founding a Travel School to leading AI tool implementations—I have focused on building structured
+          Throughout my career, from founding a Travel School to leading AI tool implementations, I have focused on building structured
           coaching systems and standardizing project lifecycles (Charter, Risk Management, Gantt).
           This approach ensures that every customer success strategy and operational change is delivered on time, within scope,
           and aligned with stakeholder expectations.
@@ -567,6 +490,10 @@
         <p>
           I thrive on transforming ambiguity into order, strengthening execution through continuous improvement, and delivering
           measurable results that enhance both the employee experience and the client’s bottom line.
+        </p>
+        <p>
+          I am also <strong>Managing Partner of Andeya Consulting S.A.</strong>, my own consulting firm specializing in
+          <strong>process improvement</strong> and <strong>continuous improvement</strong> for companies.
         </p>
       </div>
 
@@ -693,7 +620,7 @@
       </div>
 
       <p class="muted" style="margin:16px 0 0;">
-        This toolkit supports both operational execution and executive storytelling—turning data into decisions.
+        This toolkit supports both operational execution and executive storytelling, turning data into decisions.
       </p>
     </section>
 
@@ -751,7 +678,7 @@
       <div class="card">
         <h2>Customer Success</h2>
         <p>
-          I bring commercial and customer success management expertise built through enterprise BPO environments—owning client relationships,
+          I bring commercial and customer success management expertise built through enterprise BPO environments: owning client relationships,
           driving performance outcomes, and identifying growth opportunities that translate directly to Customer Success and Key Account Manager roles.
         </p>
 
@@ -785,7 +712,7 @@
         </div>
 
         <p class="muted" style="margin-top:16px;">
-          This section showcases my customer success and account management experience—aligning delivery to business outcomes,
+          This section showcases my customer success and account management experience, aligning delivery to business outcomes,
           building stakeholder trust, and identifying expansion opportunities.
         </p>
       </div>
